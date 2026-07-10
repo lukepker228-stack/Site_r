@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админ-панель · ATRIUM Partners</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">ATRI<em>U</em>M</a>
+    <a class="btn btn-ghost" href="/admin/logout">Выйти</a>
+  </div>
+</header>
+
+<main class="app-page">
+  <div class="wrap">
+    <div class="app-head">
+      <div>
+        <h1 class="display">Админ-панель</h1>
+        <p class="sub">Партнёры, переходы и заявки программы</p>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric"><b>{{ data.totals.partners }}</b><span>партнёров в программе</span></div>
+      <div class="metric"><b>{{ data.totals.clicks }}</b><span>переходов по ссылкам</span></div>
+      <div class="metric"><b>{{ data.totals.leads }}</b><span>заявок всего</span></div>
+    </div>
+
+    <div class="panel">
+      <h2>Партнёры</h2>
+      {% if data.partners %}
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Партнёр</th><th>Контакты</th><th>Код</th><th>Ссылка</th><th>Переходы</th><th>Заявки</th><th>Регистрация</th></tr>
+          </thead>
+          <tbody>
+            {% for p in data.partners %}
+            <tr>
+              <td class="strong">{{ p.name }}</td>
+              <td>{{ p.phone }}<br>{{ p.email }}</td>
+              <td><span class="code">{{ p.ref_code }}</span></td>
+              <td><span class="code">{{ base_url }}r/{{ p.ref_code }}</span></td>
+              <td>{{ p.clicks }}</td>
+              <td>{{ p.leads }}</td>
+              <td>{{ p.created_at[:10] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">Партнёров пока нет. Первая регистрация на лендинге появится здесь.</div>
+      {% endif %}
+    </div>
+
+    <div class="panel">
+      <h2>Заявки клиентов</h2>
+      {% if data.leads %}
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Клиент</th><th>Телефон</th><th>Комментарий</th><th>Источник</th><th>Дата</th></tr>
+          </thead>
+          <tbody>
+            {% for lead in data.leads %}
+            <tr>
+              <td class="strong">{{ lead.name }}</td>
+              <td>{{ lead.phone }}</td>
+              <td>{{ lead.comment or "..." }}</td>
+              <td>
+                {% if lead.partner_name %}
+                <span class="tag">{{ lead.partner_name }} · {{ lead.partner_code }}</span>
+                {% else %}
+                <span class="tag tag-dim">Прямая заявка</span>
+                {% endif %}
+              </td>
+              <td>{{ lead.created_at[:10] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">Заявок пока нет.</div>
+      {% endif %}
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

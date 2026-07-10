@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Личный кабинет · ATRIUM Partners</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">ATRI<em>U</em>M</a>
+    <a class="btn btn-ghost" href="/">На лендинг</a>
+  </div>
+</header>
+
+<main class="app-page">
+  <div class="wrap">
+    <div class="app-head">
+      <div>
+        <h1 class="display">{{ partner.name }}</h1>
+        <p class="sub">Партнёр с {{ partner.created_at[:10] }} · код {{ partner.ref_code }}</p>
+      </div>
+      <span class="tag">Активный партнёр</span>
+    </div>
+
+    <div class="panel">
+      <h2>Ваша партнёрская ссылка</h2>
+      <div class="link-box">
+        <input id="ref-link" type="text" value="{{ ref_link }}" readonly>
+        <button class="btn btn-primary" id="copy-link" type="button">Скопировать</button>
+      </div>
+      <p class="form-note">Отправляйте её клиентам. Каждый переход и каждая заявка закрепляются за вами автоматически.</p>
+    </div>
+
+    <div class="metric-row panel-gap">
+      <div class="metric"><b>{{ stats.clicks }}</b><span>переходов по ссылке</span></div>
+      <div class="metric"><b>{{ stats.leads | length }}</b><span>заявок от ваших клиентов</span></div>
+      <div class="metric"><b>{{ partner.ref_code }}</b><span>ваш партнёрский код</span></div>
+    </div>
+
+    <div class="panel">
+      <h2>Заявки ваших клиентов</h2>
+      {% if stats.leads %}
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Клиент</th><th>Телефон</th><th>Комментарий</th><th>Дата</th></tr>
+          </thead>
+          <tbody>
+            {% for lead in stats.leads %}
+            <tr>
+              <td class="strong">{{ lead.name }}</td>
+              <td>{{ lead.phone }}</td>
+              <td>{{ lead.comment or "..." }}</td>
+              <td>{{ lead.created_at[:10] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">Заявок пока нет. Отправьте вашу ссылку первому клиенту, и его заявка появится здесь.</div>
+      {% endif %}
+    </div>
+  </div>
+</main>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

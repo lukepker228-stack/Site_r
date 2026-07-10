@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход в админ-панель · ATRIUM Partners</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<main class="login-page">
+  <div class="login-card">
+    <a class="brand" href="/">ATRI<em>U</em>M</a>
+    <form class="form-card" method="post" action="/admin/login">
+      <h3>Админ-панель</h3>
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" placeholder="Введите пароль" autofocus required>
+      </div>
+      {% if error %}
+      <p class="form-error show">{{ error }}</p>
+      {% endif %}
+      <button class="btn btn-primary" type="submit" style="width:100%">Войти</button>
+    </form>
+  </div>
+</main>
+
+</body>
+</html>
